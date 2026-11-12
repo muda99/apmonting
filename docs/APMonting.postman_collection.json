@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "AP Monting API",
+    "description": "Dokumentasi Postman untuk API yang digunakan aplikasi AP Monting. Base URL diambil dari source code Flutter: https://kithadev.my.id/monting/api. Import file ini ke Postman, lalu sesuaikan nilai variable contoh sebelum request.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://kithadev.my.id/monting/api" },
+    { "key": "external_nilai_gizi_url", "value": "https://nilaigizi.com" },
+    { "key": "user_id", "value": "1" },
+    { "key": "pasien_id", "value": "1" },
+    { "key": "nutrisi_id", "value": "1" },
+    { "key": "nilai_rujuk_id", "value": "1" },
+    { "key": "provinsi_id", "value": "11" },
+    { "key": "kota_id", "value": "1101" },
+    { "key": "kecamatan_id", "value": "110101" },
+    { "key": "desa_id", "value": "1101012001" },
+    { "key": "tanggal", "value": "2026-10-07" }
+  ],
+  "item": [
+    {
+      "name": "Auth & User",
+      "item": [
+        { "name": "Login", "request": { "method": "POST", "header": [], "body": { "mode": "formdata", "formdata": [ { "key": "username", "value": "admin", "type": "text" }, { "key": "password", "value": "password", "type": "text" } ] }, "url": { "raw": "{{base_url}}/login", "host": ["{{base_url}}"], "path": ["login"] }, "description": "Login pengguna. Response app memakai status, user_id, dan level." } },
+        { "name": "List User", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/list_user", "host": ["{{base_url}}"], "path": ["list_user"] } } },
+        { "name": "Tambah User", "request": { "method": "POST", "header": [], "body": { "mode": "formdata", "formdata": [ { "key": "nama_lengkap", "value": "Nama User", "type": "text" }, { "key": "no_hp", "value": "081234567890", "type": "text" }, { "key": "username", "value": "userbaru", "type": "text" }, { "key": "password", "value": "password", "type": "text" }, { "key": "level", "value": "o", "type": "text" }, { "key": "id_pasien", "value": "{{pasien_id}}", "type": "text", "description": "Wajib jika level o/wali." }, { "key": "nik", "value": "3200000000000001", "type": "text", "description": "Opsional/khusus wali." }, { "key": "telepon", "value": "081234567890", "type": "text", "description": "Opsional/khusus wali." }, { "key": "alamat", "value": "Alamat", "type": "text", "description": "Opsional/khusus wali." } ] }, "url": { "raw": "{{base_url}}/tambah_user", "host": ["{{base_url}}"], "path": ["tambah_user"] } } },
+        { "name": "Edit User", "request": { "method": "POST", "header": [], "body": { "mode": "formdata", "formdata": [ { "key": "nama_lengkap", "value": "Nama User Edit", "type": "text" }, { "key": "no_hp", "value": "081234567890", "type": "text" }, { "key": "username", "value": "useredit", "type": "text" }, { "key": "password", "value": "password", "type": "text" }, { "key": "level", "value": "o", "type": "text" }, { "key": "id_pasien", "value": "{{pasien_id}}", "type": "text" }, { "key": "nik", "value": "3200000000000001", "type": "text" }, { "key": "telepon", "value": "081234567890", "type": "text" }, { "key": "alamat", "value": "Alamat", "type": "text" } ] }, "url": { "raw": "{{base_url}}/edit_user/{{user_id}}", "host": ["{{base_url}}"], "path": ["edit_user", "{{user_id}}"] } } },
+        { "name": "Delete User", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/delete_user/{{user_id}}", "host": ["{{base_url}}"], "path": ["delete_user", "{{user_id}}"] } } },
+        { "name": "User Profil", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"user_id\": \"{{user_id}}\"\n}" }, "url": { "raw": "{{base_url}}/user_profil", "host": ["{{base_url}}"], "path": ["user_profil"] } } },
+        { "name": "Update Profil", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"user_id\": \"{{user_id}}\",\n  \"nama_lengkap\": \"Nama Update\",\n  \"no_hp\": \"081234567890\",\n  \"username\": \"userupdate\",\n  \"password\": \"password\"\n}" }, "url": { "raw": "{{base_url}}/update_profil", "host": ["{{base_url}}"], "path": ["update_profil"] } } }
+      ]
+    },
+    {
+      "name": "Wilayah",
+      "item": [
+        { "name": "Get Provinsi", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/get_provinsi", "host": ["{{base_url}}"], "path": ["get_provinsi"] } } },
+        { "name": "Get Kota", "request": { "method": "POST", "header": [], "body": { "mode": "urlencoded", "urlencoded": [ { "key": "id_provinsi", "value": "{{provinsi_id}}", "type": "text" } ] }, "url": { "raw": "{{base_url}}/get_kota", "host": ["{{base_url}}"], "path": ["get_kota"] } } },
+        { "name": "Get Kecamatan", "request": { "method": "POST", "header": [], "body": { "mode": "urlencoded", "urlencoded": [ { "key": "id_kota", "value": "{{kota_id}}", "type": "text" } ] }, "url": { "raw": "{{base_url}}/get_kecamatan", "host": ["{{base_url}}"], "path": ["get_kecamatan"] } } },
+        { "name": "Get Desa", "request": { "method": "POST", "header": [], "body": { "mode": "urlencoded", "urlencoded": [ { "key": "id_kecamatan", "value": "{{kecamatan_id}}", "type": "text" } ] }, "url": { "raw": "{{base_url}}/get_desa", "host": ["{{base_url}}"], "path": ["get_desa"] } } }
+      ]
+    },
+    {
+      "name": "Pasien & Rekam Medis",
+      "item": [
+        { "name": "List Pasien", "request": { "method": "POST", "header": [], "body": { "mode": "formdata", "formdata": [ { "key": "id_user", "value": "{{user_id}}", "type": "text", "description": "Dipakai pada beberapa layar; kosongkan bila ingin semua data jika API mendukung." } ] }, "url": { "raw": "{{base_url}}/list_pasien", "host": ["{{base_url}}"], "path": ["list_pasien"] } } },
+        { "name": "Tambah Pasien", "request": { "method": "POST", "header": [], "body": { "mode": "urlencoded", "urlencoded": [ { "key": "nama_pasien", "value": "Budi", "type": "text" }, { "key": "nik", "value": "3200000000000002", "type": "text" }, { "key": "jenis_kelamin", "value": "L", "type": "text" }, { "key": "tanggal_lahir", "value": "2024-01-01", "type": "text" }, { "key": "alamat", "value": "Alamat", "type": "text" }, { "key": "id_provinsi", "value": "{{provinsi_id}}", "type": "text" }, { "key": "id_kota", "value": "{{kota_id}}", "type": "text" }, { "key": "id_kecamatan", "value": "{{kecamatan_id}}", "type": "text" }, { "key": "id_desa", "value": "{{desa_id}}", "type": "text" } ] }, "url": { "raw": "{{base_url}}/tambah_pasien", "host": ["{{base_url}}"], "path": ["tambah_pasien"] } } },
+        { "name": "Edit Pasien", "request": { "method": "POST", "header": [], "body": { "mode": "urlencoded", "urlencoded": [ { "key": "id_pasien", "value": "{{pasien_id}}", "type": "text" }, { "key": "nama_pasien", "value": "Budi Edit", "type": "text" }, { "key": "nik", "value": "3200000000000002", "type": "text" }, { "key": "jenis_kelamin", "value": "L", "type": "text" }, { "key": "tanggal_lahir", "value": "2024-01-01", "type": "text" }, { "key": "alamat", "value": "Alamat", "type": "text" }, { "key": "id_provinsi", "value": "{{provinsi_id}}", "type": "text" }, { "key": "id_kota", "value": "{{kota_id}}", "type": "text" }, { "key": "id_kecamatan", "value": "{{kecamatan_id}}", "type": "text" }, { "key": "id_desa", "value": "{{desa_id}}", "type": "text" } ] }, "url": { "raw": "{{base_url}}/edit_pasien", "host": ["{{base_url}}"], "path": ["edit_pasien"] } } },
+        { "name": "Wali Pasien", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"id_user\": \"{{user_id}}\"\n}" }, "url": { "raw": "{{base_url}}/wali_pasien", "host": ["{{base_url}}"], "path": ["wali_pasien"] } } },
+        { "name": "Riwayat Pasien", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"id_pasien\": {{pasien_id}}\n}" }, "url": { "raw": "{{base_url}}/riwayat_pasien", "host": ["{{base_url}}"], "path": ["riwayat_pasien"] } } },
+        { "name": "Riwayat Pasien By Kode", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"id_pasien\": {{pasien_id}}\n}" }, "url": { "raw": "{{base_url}}/riwayat_pasien_by_kode", "host": ["{{base_url}}"], "path": ["riwayat_pasien_by_kode"] } } },
+        { "name": "Rekam Medis Grafik TB/U", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"id_pasien\": {{pasien_id}}\n}" }, "url": { "raw": "{{base_url}}/rekam_medis_grafik_tbu", "host": ["{{base_url}}"], "path": ["rekam_medis_grafik_tbu"] } } }
+      ]
+    },
+    {
+      "name": "Stunting & Z-Score",
+      "item": [
+        { "name": "Hitung Z-Score", "request": { "method": "POST", "header": [], "body": { "mode": "urlencoded", "urlencoded": [ { "key": "id_pasien", "value": "{{pasien_id}}", "type": "text" }, { "key": "tinggi_badan", "value": "85", "type": "text" }, { "key": "berat_badan", "value": "12", "type": "text" }, { "key": "tanggal", "value": "{{tanggal}}", "type": "text" } ] }, "url": { "raw": "{{base_url}}/hitung_zscore", "host": ["{{base_url}}"], "path": ["hitung_zscore"] } } },
+        { "name": "Ambil Ukur Temp", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"id_pasien\": \"{{pasien_id}}\"\n}" }, "url": { "raw": "{{base_url}}/ambil_ukur_temp", "host": ["{{base_url}}"], "path": ["ambil_ukur_temp"] } } },
+        { "name": "Hitung Z-Score Dari Kode", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"id_pasien\": \"{{pasien_id}}\",\n  \"kode\": \"KODE_CONTOH\"\n}" }, "url": { "raw": "{{base_url}}/hitung_zscore_dari_kode", "host": ["{{base_url}}"], "path": ["hitung_zscore_dari_kode"] } } },
+        { "name": "Data Z-Score", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"id_provinsi\": \"{{provinsi_id}}\",\n  \"id_kabupaten\": \"{{kota_id}}\",\n  \"id_kecamatan\": \"{{kecamatan_id}}\",\n  \"id_desa\": \"{{desa_id}}\",\n  \"tanggal_mulai\": \"2026-10-01\",\n  \"tanggal_selesai\": \"2026-10-31\"\n}" }, "url": { "raw": "{{base_url}}/data_zscore", "host": ["{{base_url}}"], "path": ["data_zscore"] } } }
+      ]
+    },
+    {
+      "name": "Nutrisi & Gizi",
+      "item": [
+        { "name": "List Nutrisi", "request": { "method": "POST", "header": [], "body": { "mode": "formdata", "formdata": [ { "key": "id_pasien", "value": "{{pasien_id}}", "type": "text", "description": "Opsional tergantung layar." } ] }, "url": { "raw": "{{base_url}}/list_nutrisi", "host": ["{{base_url}}"], "path": ["list_nutrisi"] } } },
+        { "name": "Tambah Nutrisi", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"id_pasien\": \"{{pasien_id}}\",\n  \"tanggal\": \"{{tanggal}}\",\n  \"waktu_makan\": \"Pagi\",\n  \"catatan\": \"Contoh recall\"\n}" }, "url": { "raw": "{{base_url}}/tambah_nutrisi", "host": ["{{base_url}}"], "path": ["tambah_nutrisi"] } } },
+        { "name": "Edit Nutrisi", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"nutrisi_id\": \"{{nutrisi_id}}\",\n  \"tanggal\": \"{{tanggal}}\",\n  \"waktu_makan\": \"Pagi\",\n  \"catatan\": \"Update recall\"\n}" }, "url": { "raw": "{{base_url}}/edit_nutrisi", "host": ["{{base_url}}"], "path": ["edit_nutrisi"] } } },
+        { "name": "Hapus Nutrisi", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"nutrisi_id\": \"{{nutrisi_id}}\"\n}" }, "url": { "raw": "{{base_url}}/hapus_nutrisi", "host": ["{{base_url}}"], "path": ["hapus_nutrisi"] } } },
+        { "name": "List Nutrisi Detail", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/x-www-form-urlencoded" } ], "body": { "mode": "urlencoded", "urlencoded": [ { "key": "id_pasien", "value": "{{pasien_id}}", "type": "text" }, { "key": "tanggal", "value": "{{tanggal}}", "type": "text" } ] }, "url": { "raw": "{{base_url}}/list_nutrisi_detail", "host": ["{{base_url}}"], "path": ["list_nutrisi_detail"] } } },
+        { "name": "Input Detail Nutrisi V2", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"id_nutrisi\": \"{{nutrisi_id}}\",\n  \"nama_makanan\": \"Nasi\",\n  \"jumlah\": 100,\n  \"energi\": 175,\n  \"protein\": 4,\n  \"lemak\": 0.4,\n  \"karbohidrat\": 40\n}" }, "url": { "raw": "{{base_url}}/input_detail_nutrisi_v2", "host": ["{{base_url}}"], "path": ["input_detail_nutrisi_v2"] } } },
+        { "name": "Hitung Total Nutrisi V2", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"id_pasien\": \"{{pasien_id}}\",\n  \"tanggal\": \"{{tanggal}}\"\n}" }, "url": { "raw": "{{base_url}}/hitung_total_nutrisi_v2", "host": ["{{base_url}}"], "path": ["hitung_total_nutrisi_v2"] } } },
+        { "name": "Laporan Gizi List", "request": { "method": "POST", "header": [ { "key": "Content-Type", "value": "application/json" } ], "body": { "mode": "raw", "raw": "{\n  \"id_provinsi\": \"{{provinsi_id}}\",\n  \"id_kabupaten\": \"{{kota_id}}\",\n  \"id_kecamatan\": \"{{kecamatan_id}}\",\n  \"id_desa\": \"{{desa_id}}\",\n  \"tanggal_mulai\": \"2026-10-01\",\n  \"tanggal_selesai\": \"2026-10-31\"\n}" }, "url": { "raw": "{{base_url}}/laporan_gizi_list", "host": ["{{base_url}}"], "path": ["laporan_gizi_list"] } } },
+        { "name": "NilaiGizi.com", "request": { "method": "GET", "header": [], "url": { "raw": "{{external_nilai_gizi_url}}/", "host": ["{{external_nilai_gizi_url}}"], "path": [""] }, "description": "URL eksternal yang dibuka aplikasi untuk referensi nilai gizi." } }
+      ]
+    },
+    {
+      "name": "Nilai Rujuk",
+      "item": [
+        { "name": "List Nilai Rujuk", "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/list_nilai_rujuk", "host": ["{{base_url}}"], "path": ["list_nilai_rujuk"] } } },
+        { "name": "Insert Nilai Rujuk", "request": { "method": "POST", "header": [], "body": { "mode": "urlencoded", "urlencoded": [ { "key": "usia_bulan", "value": "24", "type": "text" }, { "key": "jenis_kelamin", "value": "L", "type": "text" }, { "key": "median_tb", "value": "87.1", "type": "text" }, { "key": "sd_tb", "value": "3.2", "type": "text" }, { "key": "median_bb", "value": "12.2", "type": "text" }, { "key": "sd_bb", "value": "1.1", "type": "text" } ] }, "url": { "raw": "{{base_url}}/insert_nilai_rujuk", "host": ["{{base_url}}"], "path": ["insert_nilai_rujuk"] } } },
+        { "name": "Update Nilai Rujuk", "request": { "method": "POST", "header": [], "body": { "mode": "urlencoded", "urlencoded": [ { "key": "nilai_rujuk_id", "value": "{{nilai_rujuk_id}}", "type": "text" }, { "key": "usia_bulan", "value": "24", "type": "text" }, { "key": "jenis_kelamin", "value": "L", "type": "text" }, { "key": "median_tb", "value": "87.1", "type": "text" }, { "key": "sd_tb", "value": "3.2", "type": "text" }, { "key": "median_bb", "value": "12.2", "type": "text" }, { "key": "sd_bb", "value": "1.1", "type": "text" } ] }, "url": { "raw": "{{base_url}}/update_nilai_rujuk", "host": ["{{base_url}}"], "path": ["update_nilai_rujuk"] } } },
+        { "name": "Delete Nilai Rujuk", "request": { "method": "POST", "header": [], "body": { "mode": "urlencoded", "urlencoded": [ { "key": "nilai_rujuk_id", "value": "{{nilai_rujuk_id}}", "type": "text" } ] }, "url": { "raw": "{{base_url}}/delete_nilai_rujuk", "host": ["{{base_url}}"], "path": ["delete_nilai_rujuk"] } } }
+      ]
+    }
+  ]
+}
